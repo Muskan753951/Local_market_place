@@ -60,7 +60,7 @@ const StoreDetails = () => {
   }
 
   const imageUrl = store.image
-    ? `http://localhost:5000/uploads/${store.image}`
+    ? `http://https://local-market-place-dos0.onrender.com/uploads/${store.image}`
     : getStoreFallback(store);
 
   const handleImageError = (e) => {
@@ -76,11 +76,11 @@ const StoreDetails = () => {
         </Link>
 
         <div className="mt-6 overflow-hidden rounded-[32px] bg-white shadow-sm">
-          <img 
-            src={imageUrl} 
-            alt={store.storeName} 
+          <img
+            src={imageUrl}
+            alt={store.storeName}
             onError={handleImageError}
-            className="h-64 w-full object-cover sm:h-80" 
+            className="h-64 w-full object-cover sm:h-80"
           />
           <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>

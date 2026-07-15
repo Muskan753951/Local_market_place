@@ -10,12 +10,16 @@ const getHash = (str) => {
   return Math.abs(hash);
 };
 
+const BACKEND_URL = import.meta.env.VITE_API_URL
+  ? import.meta.env.VITE_API_URL.replace(/\/api\/?$/, "")
+  : "http://https://local-market-place-dos0.onrender.com";
+
 export const getImageUrl = (image, fallback) => {
   if (!image) return fallback;
   if (image.startsWith("http://") || image.startsWith("https://")) {
     return image;
   }
-  return `http://localhost:5000/uploads/${image}`;
+  return `${BACKEND_URL}/uploads/${image}`;
 };
 
 const groceryImages = [
@@ -92,7 +96,7 @@ const generalImages = [
 
 export const getProductFallback = (product) => {
   const name = (product?.productName || "").toLowerCase();
-  
+
   // Safely extract category name whether it is a populated object or a simple string
   let cat = "";
   if (product?.category) {
@@ -158,7 +162,7 @@ export const getProductFallback = (product) => {
 
   // 2. DYNAMIC RANDOMIZED FALLBACK BY CATEGORY (Ensuring unique images per item)
   const hashVal = getHash(product?.productName || "product");
-  
+
   if (cat.includes("milk") || cat.includes("grocery") || cat.includes("food") || cat.includes("staple")) {
     return groceryImages[hashVal % groceryImages.length];
   }
@@ -174,13 +178,13 @@ export const getProductFallback = (product) => {
   if (cat.includes("sport") || cat.includes("fitness") || cat.includes("game")) {
     return sportsImages[hashVal % sportsImages.length];
   }
-  
+
   return generalImages[hashVal % generalImages.length];
 };
 
 export const getStoreFallback = (store) => {
   const name = (store?.storeName || "").toLowerCase();
-  
+
   let category = "";
   if (store?.storeCategory) {
     if (typeof store.storeCategory === "object" && store.storeCategory.categoryName) {
@@ -206,7 +210,7 @@ export const getStoreFallback = (store) => {
   if (name.includes("active") || name.includes("sport") || category.includes("sport") || category.includes("fitness")) {
     return "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&auto=format&fit=crop&q=60";
   }
-  
+
   // Dynamic fallback for any other stores using hash mapping
   const hashVal = getHash(store?.storeName || "store");
   const storeFallbacks = [

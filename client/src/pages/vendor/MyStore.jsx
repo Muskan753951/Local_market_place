@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { getMyStore } from "../../services/vendorService";
 import LoadingState from "../../components/common/LoadingState";
 import EmptyState from "../../components/common/EmptyState";
-import { getStoreFallback } from "../../utils/imageHelper";
+import { getStoreFallback, getImageUrl } from "../../utils/imageHelper";
 
 const MyStore = () => {
   const [store, setStore] = useState(null);
@@ -40,7 +40,7 @@ const MyStore = () => {
     );
   }
 
-  const imageUrl = store.image ? `http://localhost:5000/uploads/${store.image}` : getStoreFallback(store);
+  const imageUrl = getImageUrl(store.image, getStoreFallback(store));
 
   const handleImageError = (e) => {
     e.target.onerror = null;

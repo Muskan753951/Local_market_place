@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { FiHeart, FiShoppingCart, FiStar } from "react-icons/fi";
-import { getProductFallback } from "../../utils/imageHelper";
+import { getProductFallback, getImageUrl } from "../../utils/imageHelper";
 
 import { useAuth } from "../../context/AuthContext";
 import { useCart } from "../../context/CartContext";
@@ -11,9 +11,7 @@ const ProductCard = ({ product }) => {
   const { addToCart } = useCart();
   const navigate = useNavigate();
 
-  const imageUrl = product.image
-    ? `http://localhost:5000/uploads/${product.image}`
-    : getProductFallback(product);
+  const imageUrl = getImageUrl(product.image, getProductFallback(product));
 
   const handleImageError = (e) => {
     e.target.onerror = null; // Prevent infinite loop

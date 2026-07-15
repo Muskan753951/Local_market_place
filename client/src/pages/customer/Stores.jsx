@@ -52,7 +52,7 @@ const Stores = () => {
         !searchTerm.trim() ||
         store.storeName.toLowerCase().includes(searchTerm.toLowerCase().trim()) ||
         store.description.toLowerCase().includes(searchTerm.toLowerCase().trim());
-      
+
       const matchesCity = !selectedCity || store.city === selectedCity;
 
       return matchesSearch && matchesCity;
@@ -123,7 +123,7 @@ const Stores = () => {
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {filteredStores.map((store) => {
               const imageUrl = store.image
-                ? `http://localhost:5000/uploads/${store.image}`
+                ? `http://https://local-market-place-dos0.onrender.com/uploads/${store.image}`
                 : getStoreFallback(store);
 
               return (
@@ -131,11 +131,11 @@ const Stores = () => {
                   key={store._id}
                   className="soft-card overflow-hidden rounded-[28px] bg-white transition-all duration-300 hover:-translate-y-1"
                 >
-                  <img 
-                    src={imageUrl} 
-                    alt={store.storeName} 
+                  <img
+                    src={imageUrl}
+                    alt={store.storeName}
                     onError={(e) => handleImageError(e, store)}
-                    className="h-52 w-full object-cover" 
+                    className="h-52 w-full object-cover"
                   />
 
                   <div className="p-6">

@@ -82,7 +82,7 @@ const ProductDetails = () => {
   }
 
   const imageUrl = product.image
-    ? `http://localhost:5000/uploads/${product.image}`
+    ? `http://https://local-market-place-dos0.onrender.com/uploads/${product.image}`
     : getProductFallback(product);
 
   const handleImageError = (e) => {
@@ -101,11 +101,11 @@ const ProductDetails = () => {
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="overflow-hidden rounded-3xl bg-white p-4 shadow-lg">
-            <img 
-              src={imageUrl} 
-              alt={product.productName} 
+            <img
+              src={imageUrl}
+              alt={product.productName}
               onError={handleImageError}
-              className="h-[420px] w-full rounded-2xl object-cover" 
+              className="h-[420px] w-full rounded-2xl object-cover"
             />
           </div>
 

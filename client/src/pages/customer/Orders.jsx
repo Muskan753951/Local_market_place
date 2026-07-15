@@ -71,15 +71,15 @@ const Orders = () => {
                   </div>
                   {order.items.map((item) => {
                     const imageUrl = item.product?.image
-                      ? `http://localhost:5000/uploads/${item.product.image}`
+                      ? `http://https://local-market-place-dos0.onrender.com/uploads/${item.product.image}`
                       : getProductFallback(item.product);
 
                     return (
                       <div key={item._id} className="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
                         <div className="flex items-center gap-3">
-                          <img 
-                            src={imageUrl} 
-                            alt={item.product?.productName || "Product"} 
+                          <img
+                            src={imageUrl}
+                            alt={item.product?.productName || "Product"}
                             onError={(e) => {
                               e.target.onerror = null;
                               e.target.src = getProductFallback(item.product);

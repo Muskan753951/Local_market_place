@@ -4,7 +4,7 @@ import { getProductFallback } from "../../utils/imageHelper";
 const CartItem = ({ item, updating, onQuantityChange, onRemove }) => {
   const product = item.product;
   const imageUrl = product?.image
-    ? `http://localhost:5000/uploads/${product.image}`
+    ? `http://https://local-market-place-dos0.onrender.com/uploads/${product.image}`
     : getProductFallback(product);
 
   const handleImageError = (e) => {
@@ -14,11 +14,11 @@ const CartItem = ({ item, updating, onQuantityChange, onRemove }) => {
 
   return (
     <div className="flex flex-col gap-4 rounded-3xl bg-white p-5 shadow-sm sm:flex-row sm:items-center">
-      <img 
-        src={imageUrl} 
-        alt={product?.productName || "Cart item"} 
+      <img
+        src={imageUrl}
+        alt={product?.productName || "Cart item"}
         onError={handleImageError}
-        className="h-28 w-full rounded-2xl object-cover sm:w-32" 
+        className="h-28 w-full rounded-2xl object-cover sm:w-32"
       />
 
       <div className="flex-1">

@@ -6,7 +6,7 @@ import { useAuth } from "../../context/AuthContext";
 import { deleteProduct, getProducts } from "../../services/productService";
 import LoadingState from "../../components/common/LoadingState";
 import EmptyState from "../../components/common/EmptyState";
-import { getProductFallback } from "../../utils/imageHelper";
+import { getProductFallback, getImageUrl } from "../../utils/imageHelper";
 
 const MyProducts = () => {
   const { user } = useAuth();
@@ -63,9 +63,7 @@ const MyProducts = () => {
         ) : (
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
              {products.map((product) => {
-               const imageUrl = product.image
-                 ? `http://localhost:5000/uploads/${product.image}`
-                 : getProductFallback(product);
+               const imageUrl = getImageUrl(product.image, getProductFallback(product));
 
                return (
                  <div key={product._id} className="rounded-3xl bg-white p-5 shadow-sm">
