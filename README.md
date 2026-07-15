@@ -139,6 +139,10 @@ The application will default to running on `http://localhost:5173`.
 
 ---
 
+## 🌐 Deployed Links
+
+local-market-place-omega.vercel.app
+
 ## 🔮 Future Scope
 * **Cloudinary Storage**: Move media assets from local storage to cloud storage for high availability.
 * **Proximity Map Search**: Use Google Maps API/Geolocation API to search and sort vendors by actual user distance.
